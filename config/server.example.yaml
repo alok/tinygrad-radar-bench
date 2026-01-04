@@ -1,0 +1,52 @@
+logging:
+  level: INFO
+  loggers:
+    org.leanlang.radar: INFO
+
+adminToken: "change-me"
+
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+  requestLog:
+    appenders: []
+
+url: "https://radar.example.com/"
+
+repos:
+  - name: tinygrad
+    description: "tinygrad (Lean backend)"
+    url: "https://github.com/alok/tinygrad"
+    ref: master
+    benchUrl: "https://github.com/alok/tinygrad-radar-bench"
+    benchRef: main
+    benchRuns:
+      - name: buffer
+        script: scripts/bench_buffer.sh
+        runner: gpu-runner
+      - name: data
+        script: scripts/bench_data.sh
+        runner: gpu-runner
+      - name: tensor
+        script: scripts/bench_tensor.sh
+        runner: gpu-runner
+      - name: gpu
+        script: scripts/bench_gpu.sh
+        runner: gpu-runner
+    significantMetrics:
+      - direction: -1
+        checkQuantileFactorSmall: 3
+        checkQuantileFactorMedium: 6
+        checkQuantileFactorLarge: 9
+    github:
+      blockingLabels:
+        - duplicate
+        - invalid
+
+runners:
+  - name: gpu-runner
+    token: "change-me"

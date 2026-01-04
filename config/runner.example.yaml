@@ -1,0 +1,8 @@
+logging:
+  level: INFO
+  loggers:
+    org.leanlang.radar: INFO
+
+name: "gpu-runner"
+url: "http://radar-host:8080/api/"
+token: "change-me"
